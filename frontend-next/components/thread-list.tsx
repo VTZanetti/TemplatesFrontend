@@ -1,0 +1,76 @@
+import { ThreadCard } from "@/components/thread-card"
+
+const threads = [
+  {
+    id: 1,
+    title: "React 19: New Features and Performance Improvements",
+    author: "Zanetti",
+    timestamp: "2h ago",
+    replies: 47,
+    content: "Exploring the latest React 19 features including automatic batching, concurrent rendering improvements, and the new use() hook for data fetching.",
+  },
+  {
+    id: 2,
+    title: "Building Scalable Microservices with Node.js and TypeScript",
+    author: "Zanetti",
+    timestamp: "4h ago",
+    replies: 23,
+    content: "Best practices for architecting microservices, handling inter-service communication, and implementing proper error handling and logging.",
+  },
+  {
+    id: 3,
+    title: "Next.js 16 App Router: Server Components Deep Dive",
+    author: "Zanetti",
+    timestamp: "6h ago",
+    replies: 89,
+    content: "Understanding Server Components, Server Actions, and how to optimize data fetching patterns in Next.js 16 for better performance.",
+  },
+  {
+    id: 4,
+    title: "Docker and Kubernetes: Container Orchestration Guide",
+    author: "Zanetti",
+    timestamp: "8h ago",
+    replies: 156,
+    content: "Complete guide to containerizing applications, managing multi-container setups, and deploying to Kubernetes clusters with CI/CD pipelines.",
+  },
+  {
+    id: 5,
+    title: "GraphQL vs REST API: When to Use Each",
+    author: "Zanetti",
+    timestamp: "10h ago",
+    replies: 34,
+    content: "Comparing GraphQL and REST APIs, discussing use cases, performance implications, and when each approach makes sense for your project.",
+  },
+  {
+    id: 6,
+    title: "TypeScript Advanced Patterns: Generics and Utility Types",
+    author: "Zanetti",
+    timestamp: "12h ago",
+    replies: 67,
+    content: "Mastering TypeScript generics, conditional types, mapped types, and utility types to write more robust and type-safe code.",
+  },
+]
+
+export function ThreadList() {
+  return (
+    <main className="flex-1 overflow-y-auto">
+      <div className="mx-auto max-w-4xl p-6 md:p-8 lg:p-12">
+        <div className="mb-8 flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-light tracking-tight text-foreground">/frontend/</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Frontend Development</p>
+          </div>
+          <button className="rounded bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
+            New Post
+          </button>
+        </div>
+
+        <div className="space-y-4">
+          {threads.map((thread) => (
+            <ThreadCard key={thread.id} thread={thread} />
+          ))}
+        </div>
+      </div>
+    </main>
+  )
+}
